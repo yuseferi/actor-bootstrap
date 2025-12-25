@@ -1,0 +1,22 @@
+[package]
+name = "ping-monitor"
+version = "0.1.0"
+edition = "2021"
+authors = ["Actor Bootstrap Contributors"]
+description = "Cross-platform GUI application for network connectivity monitoring"
+license = "Apache-2.0"
+
+[dependencies]
+eframe = "0.28"
+egui = "0.28"
+tokio = { version = "1.35", features = ["full"] }
+surge-ping = "0.8"
+chrono = "0.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
